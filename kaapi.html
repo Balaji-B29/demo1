@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaapi Corner | Fresh filter coffee, warm conversations</title>
+  <meta name="description" content="Kaapi Corner is a friendly café serving filter coffee, tea, snacks and sweets. Open every day, 7 AM to 10 PM.">
+
+  <style>
+    /* EDIT ZONE 1: COLOURS AND FONTS */
+    :root {
+      --main-color: #4E342E;
+      --background-color: #FFF8E7;
+      --accent-color: #C2410C;
+      --text-color: #3E2723;
+      --heading-font: Georgia, serif;
+      --body-font: Verdana, sans-serif;
+      --corner: 12px;
+      /* EDIT ZONE 2: ANIMATION */
+      --fade-time: 0.8s;
+      --fade-distance: 40px;
+      --hover-time: 0.3s;
+      --hover-lift: -8px;
+    }
+
+    /* ---------- BASIC RESET ---------- */
+    /* Makes sizes predictable and removes default browser spacing */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      /* Smooth scrolling for all links that jump to a section */
+      scroll-behavior: smooth;
+      /* Leaves room for the sticky header when jumping to a section */
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-color);
+      background-color: var(--background-color);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--heading-font);
+      color: var(--main-color);
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+    h3 { font-size: 1.3rem; }
+
+    p { margin: 0 0 16px; }
+
+    a { color: var(--accent-color); }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Clear outline so keyboard users can see where they are */
+    :focus-visible {
+      outline: 3px solid var(--main-color);
+      outline-offset: 3px;
+    }
+
+    /* ---------- HELPERS USED IN MANY PLACES ---------- */
+
+    /* Keeps content centred and not too wide */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Space above and below every section */
+    .section {
+      padding: 72px 0;
+    }
+
+    /* A slightly darker band to separate sections visually */
+    .section-tinted {
+      background-color: rgba(78, 52, 46, 0.06);
+    }
+
+    /* Small label that sits above a section heading */
+    .eyebrow {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-color);
+    }
+
+    .section-intro {
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    /* "Skip to content" link: hidden until a keyboard user tabs to it */
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 100;
+      padding: 10px 16px;
+      color: #FFFFFF;
+      background-color: var(--main-color);
+      border-radius: var(--corner);
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Text only for screen readers (not shown on screen) */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    /* All buttons use the accent colour with white text */
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      font-family: var(--body-font);
+      font-size: 1rem;
+      font-weight: bold;
+      color: #FFFFFF;
+      text-decoration: none;
+      background-color: var(--accent-color);
+      border: 2px solid var(--accent-color);
+      border-radius: var(--corner);
+      cursor: pointer;
+      transition: transform var(--hover-time), box-shadow var(--hover-time);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(78, 52, 46, 0.25);
+    }
+
+    /* ---------- HEADER ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--background-color);
+      border-bottom: 1px solid rgba(78, 52, 46, 0.15);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .logo {
+      font-family: var(--heading-font);
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--main-color);
+      text-decoration: none;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      color: var(--main-color);
+      text-decoration: none;
+      border-radius: var(--corner);
+      transition: background-color var(--hover-time);
+    }
+
+    .nav-list a:hover {
+      background-color: rgba(78, 52, 46, 0.1);
+    }
+
+    /* The mobile menu button is hidden by default.
+       It only appears on small screens when JavaScript is working. */
+    .nav-toggle {
+      display: none;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 0;
+      text-align: center;
+    }
+
+    .hero-text {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-lead {
+      max-width: 520px;
+      margin: 0 auto 32px;
+      font-size: 1.1rem;
+    }
+
+    .hero-cup {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    /* Faint decorative emojis in the hero background */
+    .hero-decor {
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.12;
+    }
+
+    .decor-one   { top: 10%;    left: 6%;  }
+    .decor-two   { top: 16%;    right: 8%; }
+    .decor-three { bottom: 10%; left: 12%; }
+    .decor-four  { bottom: 14%; right: 6%; }
+
+    /* ---------- ABOUT ---------- */
+    .about-grid {
+      display: grid;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-points {
+      display: grid;
+      gap: 12px;
+    }
+
+    .about-points li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background-color: #FFFFFF;
+      border-radius: var(--corner);
+      box-shadow: 0 4px 14px rgba(78, 52, 46, 0.08);
+    }
+
+    .about-points span {
+      font-size: 1.6rem;
+    }
+
+    /* ---------- TODAY'S SPECIAL ---------- */
+    .special-card {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+      padding: 40px 28px;
+      color: #FFFFFF;
+      text-align: center;
+      background-color: var(--main-color);
+      border-radius: var(--corner);
+      box-shadow: 0 14px 34px rgba(78, 52, 46, 0.25);
+    }
+
+    .special-card h2,
+    .special-card h3 {
+      color: #FFFFFF;
+    }
+
+    .special-card .eyebrow {
+      color: var(--background-color);
+    }
+
+    .special-emoji {
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .special-price {
+      display: inline-block;
+      margin: 0;
+      padding: 10px 24px;
+      font-family: var(--heading-font);
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--main-color);
+      background-color: var(--background-color);
+      border-radius: var(--corner);
+    }
+
+    /* ---------- MENU ---------- */
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    /* A filter button that is NOT selected looks like an outline */
+    .filter-button {
+      padding: 10px 22px;
+      font-family: var(--body-font);
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--accent-color);
+      background-color: #FFFFFF;
+      border: 2px solid var(--accent-color);
+      border-radius: var(--corner);
+      cursor: pointer;
+      transition: background-color var(--hover-time), color var(--hover-time);
+    }
+
+    /* The selected filter button is filled with the accent colour */
+    .filter-button[aria-pressed="true"] {
+      color: #FFFFFF;
+      background-color: var(--accent-color);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 24px;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(78, 52, 46, 0.12);
+      border-radius: var(--corner);
+      box-shadow: 0 4px 14px rgba(78, 52, 46, 0.08);
+      transition: transform var(--hover-time), box-shadow var(--hover-time);
+    }
+
+    /* Cards lift up a little when the mouse is over them */
+    .menu-card:hover {
+      transform: translateY(var(--hover-lift));
+      box-shadow: 0 16px 30px rgba(78, 52, 46, 0.18);
+    }
+
+    /* Cards hidden by the filter must stay hidden */
+    .menu-card[hidden] {
+      display: none;
+    }
+
+    .menu-emoji {
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+
+    .menu-card h3 {
+      margin: 8px 0 0;
+    }
+
+    .menu-price {
+      margin: 0;
+      font-family: var(--heading-font);
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--accent-color);
+    }
+
+    /* Small Veg / Non-veg label on each card */
+    .tag {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      border: 2px solid;
+      border-radius: var(--corner);
+    }
+
+    .tag-veg    { color: #1B5E20; background-color: #E8F5E9; }
+    .tag-nonveg { color: #8E1B1B; background-color: #FDECEA; }
+
+    /* ---------- OPENING HOURS ---------- */
+    .hours-card {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 40px 28px;
+      text-align: center;
+      background-color: #FFFFFF;
+      border: 2px dashed var(--main-color);
+      border-radius: var(--corner);
+    }
+
+    .hours-emoji {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .hours-time {
+      margin: 0;
+      font-family: var(--heading-font);
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: bold;
+      color: var(--accent-color);
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .contact-card {
+      padding: 28px 24px;
+      background-color: #FFFFFF;
+      border-radius: var(--corner);
+      box-shadow: 0 4px 14px rgba(78, 52, 46, 0.08);
+    }
+
+    .contact-card span {
+      font-size: 2rem;
+    }
+
+    .contact-card h3 {
+      margin: 8px 0;
+    }
+
+    .contact-card p {
+      margin: 0;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .site-footer {
+      padding: 40px 0;
+      color: #FFFFFF;
+      text-align: center;
+      background-color: var(--main-color);
+    }
+
+    .footer-name {
+      margin-bottom: 12px;
+      font-family: var(--heading-font);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 8px;
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      display: block;
+      padding: 6px 10px;
+      color: #FFFFFF;
+    }
+
+    .site-footer :focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    .footer-note {
+      margin: 0;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- SCROLL ANIMATION ---------- */
+    /* Sections start hidden ONLY when JavaScript is running
+       (JavaScript adds the "js" class to the page).
+       Without JavaScript, everything simply stays visible. */
+    .js .fade-in {
+      opacity: 0;
+      transform: translateY(var(--fade-distance));
+      transition: opacity var(--fade-time) ease-out, transform var(--fade-time) ease-out;
+    }
+
+    /* JavaScript adds "is-visible" when a section scrolls into view */
+    .js .fade-in.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ---------- TABLETS AND LAPTOPS ---------- */
+    @media (min-width: 768px) {
+      .section { padding: 96px 0; }
+
+      .hero { padding: 130px 0; }
+
+      .about-grid {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 56px;
+      }
+
+      .special-card {
+        grid-template-columns: auto 1fr auto;
+        padding: 48px;
+        text-align: left;
+      }
+
+      .special-card h2 { margin-bottom: 8px; }
+      .special-card p  { margin-bottom: 0; }
+    }
+
+    /* ---------- MOBILE PHONES ---------- */
+    @media (max-width: 767px) {
+      /* Show the Menu button (only when JavaScript is working) */
+      .js .nav-toggle {
+        display: inline-block;
+      }
+
+      /* Hide the links until the button is pressed */
+      .js .site-nav {
+        display: none;
+        width: 100%;
+      }
+
+      .js .site-nav.is-open {
+        display: block;
+      }
+
+      .js .nav-list {
+        flex-direction: column;
+      }
+
+      .js .nav-list a {
+        padding: 12px;
+      }
+
+      .hero-decor { font-size: 3rem; }
+    }
+
+    /* ---------- REDUCED MOTION ---------- */
+    /* If a visitor has asked their device for less movement,
+       turn off scrolling animation, fades and hover lifts. */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .js .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .button,
+      .button:hover,
+      .menu-card,
+      .menu-card:hover {
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- HEADER SECTION -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">☕ Kaapi Corner</a>
+
+      <!-- This button opens and closes the links on mobile phones -->
+      <button class="button nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu ☰
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#special">Today's Special</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <!-- Decorative emojis (hidden from screen readers) -->
+      <span class="hero-decor decor-one" aria-hidden="true">☕</span>
+      <span class="hero-decor decor-two" aria-hidden="true">🥪</span>
+      <span class="hero-decor decor-three" aria-hidden="true">🍫</span>
+      <span class="hero-decor decor-four" aria-hidden="true">🫖</span>
+
+      <div class="container hero-text fade-in">
+        <span class="hero-cup" aria-hidden="true">☕</span>
+        <span class="eyebrow">Welcome to Kaapi Corner</span>
+        <h1 id="hero-heading">Fresh filter coffee, warm conversations</h1>
+        <p class="hero-lead">
+          A friendly café for students, families and office workers. Open every day, 7 AM to 10 PM.
+        </p>
+        <a class="button" href="#menu">See Our Menu</a>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section section-tinted fade-in" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">About us</span>
+          <h2 id="about-heading">A cosy corner for everyone</h2>
+          <p>
+            Kaapi Corner is a place to slow down with a hot cup and good company.
+            Drop in between classes, bring the family for a snack, or take a
+            break from the office.
+          </p>
+          <p>
+            Our menu is short and simple: filter coffee, masala tea, savoury
+            bites and something sweet to finish.
+          </p>
+        </div>
+
+        <ul class="about-points">
+          <li><span aria-hidden="true">🎓</span> A relaxed spot for students</li>
+          <li><span aria-hidden="true">👨‍👩‍👧</span> A welcoming table for families</li>
+          <li><span aria-hidden="true">💼</span> A quick break for office workers</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TODAY'S SPECIAL SECTION -->
+    <section class="section fade-in" id="special" aria-labelledby="special-heading">
+      <div class="container">
+        <div class="special-card">
+          <div class="special-emoji" aria-hidden="true">☕🥪</div>
+          <div>
+            <span class="eyebrow">Today's special</span>
+            <h2 id="special-heading">Filter Coffee with Veg Sandwich</h2>
+            <p>Our two favourites together on one plate.</p>
+          </div>
+          <p class="special-price">Rs. 100</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="section section-tinted fade-in" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Our menu</span>
+          <h2 id="menu-heading">Something for every craving</h2>
+          <p>Use the buttons to show all items, only veg items, or only non-veg items.</p>
+        </div>
+
+        <!-- Filter buttons. "data-filter" tells JavaScript what to show.
+             "aria-pressed" tells screen readers which one is selected. -->
+        <div class="filter-buttons" role="group" aria-label="Filter menu items">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="false">All</button>
+          <button class="filter-button" type="button" data-filter="veg" aria-pressed="false">Veg</button>
+          <button class="filter-button" type="button" data-filter="non-veg" aria-pressed="false">Non-veg</button>
+        </div>
+
+        <!-- This line is read out by screen readers when the filter changes -->
+        <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
+
+        <!-- Menu cards. "data-category" must be "veg" or "non-veg".
+             To add an item, copy one <li>...</li> block and change the text. -->
+        <ul class="menu-grid" id="menu-grid">
+          <li class="menu-card" data-category="veg">
+            <span class="menu-emoji" aria-hidden="true">☕</span>
+            <h3>Filter Coffee</h3>
+            <p class="menu-price">Rs. 30</p>
+            <span class="tag tag-veg">🟢 Veg</span>
+          </li>
+
+          <li class="menu-card" data-category="veg">
+            <span class="menu-emoji" aria-hidden="true">🍵</span>
+            <h3>Masala Tea</h3>
+            <p class="menu-price">Rs. 25</p>
+            <span class="tag tag-veg">🟢 Veg</span>
+          </li>
+
+          <li class="menu-card" data-category="veg">
+            <span class="menu-emoji" aria-hidden="true">🥪</span>
+            <h3>Veg Sandwich</h3>
+            <p class="menu-price">Rs. 80</p>
+            <span class="tag tag-veg">🟢 Veg</span>
+          </li>
+
+          <li class="menu-card" data-category="non-veg">
+            <span class="menu-emoji" aria-hidden="true">🌯</span>
+            <h3>Chicken Roll</h3>
+            <p class="menu-price">Rs. 120</p>
+            <span class="tag tag-nonveg">🔴 Non-veg</span>
+          </li>
+
+          <li class="menu-card" data-category="non-veg">
+            <span class="menu-emoji" aria-hidden="true">🥚</span>
+            <h3>Egg Puff</h3>
+            <p class="menu-price">Rs. 35</p>
+            <span class="tag tag-nonveg">🔴 Non-veg</span>
+          </li>
+
+          <li class="menu-card" data-category="veg">
+            <span class="menu-emoji" aria-hidden="true">🍫</span>
+            <h3>Chocolate Brownie</h3>
+            <p class="menu-price">Rs. 90</p>
+            <span class="tag tag-veg">🟢 Veg</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OPENING HOURS SECTION -->
+    <section class="section fade-in" id="hours" aria-labelledby="hours-heading">
+      <div class="container">
+        <div class="hours-card">
+          <div class="hours-emoji" aria-hidden="true">🕖</div>
+          <span class="eyebrow">Opening hours</span>
+          <h2 id="hours-heading">Open every day</h2>
+          <p class="hours-time">7 AM to 10 PM</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section section-tinted fade-in" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-heading">Come and say hello</h2>
+          <p>We would love to see you at Kaapi Corner.</p>
+        </div>
+
+        <!-- Replace "Add details here" with your real details -->
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span aria-hidden="true">📍</span>
+            <h3>Address</h3>
+            <p>Add details here</p>
+          </div>
+
+          <div class="contact-card">
+            <span aria-hidden="true">📞</span>
+            <h3>Phone</h3>
+            <p>Add details here</p>
+          </div>
+
+          <div class="contact-card">
+            <span aria-hidden="true">✉️</span>
+            <h3>Email</h3>
+            <p>Add details here</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-name">☕ Kaapi Corner</p>
+
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#special">Today's Special</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer-note">Open every day, 7 AM to 10 PM</p>
+    </div>
+  </footer>
+
+  <script>
+    // EDIT ZONE 3: SETTINGS
+    const FADE_START = 0.2;
+    const FIRST_FILTER = "all";
+
+    // Tell the CSS that JavaScript is working.
+    // (The fade-in effect and the mobile menu button only switch on after this.)
+    document.documentElement.classList.add("js");
+
+    // ---------- 1. MOBILE NAVIGATION ----------
+    const navToggle = document.getElementById("nav-toggle");
+    const siteNav = document.getElementById("site-nav");
+
+    // Opens or closes the mobile menu
+    function setNavOpen(isOpen) {
+      siteNav.classList.toggle("is-open", isOpen);
+      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    // Clicking the Menu button switches between open and closed
+    navToggle.addEventListener("click", function () {
+      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+      setNavOpen(!isOpen);
+    });
+
+    // Close the mobile menu after a link is chosen
+    siteNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setNavOpen(false);
+      });
+    });
+
+    // Close the mobile menu when the Escape key is pressed
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        setNavOpen(false);
+      }
+    });
+
+    // ---------- 2. MENU FILTER ----------
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const menuCards = document.querySelectorAll(".menu-card");
+    const filterStatus = document.getElementById("filter-status");
+
+    // Shows only the cards that match the chosen filter
+    function applyFilter(filter) {
+      let shownCount = 0;
+
+      // Show or hide each card
+      menuCards.forEach(function (card) {
+        const matches = filter === "all" || card.dataset.category === filter;
+        card.hidden = !matches;
+        if (matches) {
+          shownCount = shownCount + 1;
+        }
+      });
+
+      // Mark the chosen button as active
+      filterButtons.forEach(function (button) {
+        const isActive = button.dataset.filter === filter;
+        button.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+
+      // Tell screen reader users what changed
+      filterStatus.textContent = "Showing " + shownCount + " menu items.";
+    }
+
+    // Run the filter when a button is clicked
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyFilter(button.dataset.filter);
+      });
+    });
+
+    // Use the starting filter from EDIT ZONE 3.
+    // If the setting is misspelled, fall back to showing everything.
+    const allowedFilters = ["all", "veg", "non-veg"];
+    applyFilter(allowedFilters.includes(FIRST_FILTER) ? FIRST_FILTER : "all");
+
+    // ---------- 3. FADE IN ON SCROLL ----------
+    const fadeSections = document.querySelectorAll(".fade-in");
+
+    if ("IntersectionObserver" in window) {
+      // Watches each section and reveals it once enough of it is on screen
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target); // Only animate once
+          }
+        });
+      }, { threshold: FADE_START });
+
+      fadeSections.forEach(function (section) {
+        observer.observe(section);
+      });
+    } else {
+      // Very old browsers: just show everything straight away
+      fadeSections.forEach(function (section) {
+        section.classList.add("is-visible");
+      });
+    }
+  </script>
+</body>
+</html>
